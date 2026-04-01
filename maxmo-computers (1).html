@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAXMO Computers – Chilaw's Premier Computer Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0B1F3A;
+  --navy2:#132849;
+  --blue:#1A6FD4;
+  --blue2:#2681F2;
+  --accent:#00CFFF;
+  --accentd:#00A8D0;
+  --light:#F0F6FF;
+  --lighter:#FAFCFF;
+  --text:#0B1F3A;
+  --text2:#3B5270;
+  --text3:#6B87A8;
+  --white:#FFFFFF;
+  --card:#FFFFFF;
+  --border:#D6E5F5;
+  --yellow:#FFB800;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--lighter);overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(11,31,58,0.97);backdrop-filter:blur(12px);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:64px;border-bottom:1px solid rgba(255,255,255,0.07)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-icon{width:36px;height:36px;background:var(--blue);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.nav-logo-icon svg{width:20px;height:20px;fill:white}
+.nav-logo-text{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;color:white;letter-spacing:-0.3px}
+.nav-logo-text span{color:var(--accent)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:14px;font-weight:400;transition:color 0.2s}
+.nav-links a:hover{color:white}
+.nav-cta{background:var(--blue);color:white;padding:9px 20px;border-radius:8px;font-size:14px;font-weight:500;text-decoration:none;transition:background 0.2s;font-family:'Space Grotesk',sans-serif}
+.nav-cta:hover{background:var(--blue2)}
+.nav-right{display:flex;align-items:center;gap:20px}
+
+/* HERO */
+.hero{min-height:100vh;background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,#0B2E5A 100%);display:flex;align-items:center;padding:100px 5% 80px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231A6FD4' fill-opacity='0.06'%3E%3Ccircle cx='30' cy='30' r='1.5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");opacity:1}
+.hero-glow{position:absolute;top:-100px;right:-100px;width:700px;height:700px;background:radial-gradient(circle,rgba(26,111,212,0.18) 0%,transparent 70%);pointer-events:none}
+.hero-glow2{position:absolute;bottom:-150px;left:-50px;width:500px;height:500px;background:radial-gradient(circle,rgba(0,207,255,0.08) 0%,transparent 70%);pointer-events:none}
+.hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;width:100%;position:relative;z-index:2}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,207,255,0.12);border:1px solid rgba(0,207,255,0.25);border-radius:30px;padding:6px 16px;margin-bottom:24px}
+.hero-badge-dot{width:7px;height:7px;background:var(--accent);border-radius:50%;animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.hero-badge-text{font-size:13px;color:var(--accent);font-weight:500;letter-spacing:0.3px}
+.hero h1{font-size:clamp(36px,5vw,58px);font-weight:700;color:white;line-height:1.1;letter-spacing:-1.5px;margin-bottom:20px}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero-sub{font-size:17px;color:rgba(255,255,255,0.62);line-height:1.7;margin-bottom:36px;max-width:480px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn-primary{background:var(--blue);color:white;padding:14px 28px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px;font-family:'Space Grotesk',sans-serif;transition:all 0.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{background:var(--blue2);transform:translateY(-1px)}
+.btn-outline{background:transparent;color:white;padding:14px 28px;border-radius:10px;text-decoration:none;font-weight:500;font-size:15px;font-family:'Space Grotesk',sans-serif;border:1.5px solid rgba(255,255,255,0.25);transition:all 0.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-outline:hover{border-color:rgba(255,255,255,0.5);background:rgba(255,255,255,0.05)}
+.hero-trust{display:flex;gap:28px;margin-top:40px;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:8px}
+.trust-icon{width:36px;height:36px;background:rgba(255,255,255,0.08);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.trust-icon svg{width:16px;height:16px;fill:var(--accent)}
+.trust-text strong{display:block;font-size:15px;font-weight:600;color:white;font-family:'Space Grotesk',sans-serif}
+.trust-text span{font-size:12px;color:rgba(255,255,255,0.5)}
+
+/* HERO VISUAL */
+.hero-visual{display:flex;justify-content:center;align-items:center;position:relative}
+.monitor-wrap{position:relative;width:100%;max-width:460px}
+.monitor-outer{background:rgba(255,255,255,0.06);border:1.5px solid rgba(255,255,255,0.12);border-radius:20px;padding:28px;position:relative;overflow:hidden}
+.monitor-screen{background:#0a1628;border-radius:12px;height:240px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.monitor-screen::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#0B2E5A,#1A6FD4)}
+.terminal-text{font-family:monospace;font-size:13px;padding:20px;color:rgba(255,255,255,0.85);line-height:1.7;z-index:2;position:relative;width:100%}
+.terminal-line{opacity:0;animation:fadeIn 0.4s forwards}
+.terminal-line:nth-child(1){animation-delay:0.5s}
+.terminal-line:nth-child(2){animation-delay:1s}
+.terminal-line:nth-child(3){animation-delay:1.5s}
+.terminal-line:nth-child(4){animation-delay:2s}
+.terminal-line:nth-child(5){animation-delay:2.5s}
+.terminal-line:nth-child(6){animation-delay:3s}
+.terminal-prompt{color:var(--accent)}
+.terminal-cmd{color:rgba(255,255,255,0.85)}
+.terminal-out{color:#72C94E}
+.terminal-cursor{display:inline-block;width:8px;height:14px;background:var(--accent);vertical-align:middle;animation:blink 0.9s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes fadeIn{to{opacity:1}}
+.monitor-stand{width:80px;height:16px;background:rgba(255,255,255,0.08);border-radius:0 0 8px 8px;margin:0 auto;position:relative}
+.monitor-stand::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:110px;height:6px;background:rgba(255,255,255,0.07);border-radius:4px}
+.floating-tag{position:absolute;background:rgba(26,111,212,0.9);border:1px solid rgba(255,255,255,0.15);border-radius:12px;padding:10px 14px;backdrop-filter:blur(8px)}
+.floating-tag.one{top:-10px;right:-20px;display:flex;align-items:center;gap:8px}
+.floating-tag.two{bottom:30px;left:-30px;display:flex;align-items:center;gap:8px}
+.ft-icon{width:28px;height:28px;background:rgba(255,255,255,0.15);border-radius:6px;display:flex;align-items:center;justify-content:center}
+.ft-icon svg{width:14px;height:14px;fill:white}
+.ft-text strong{display:block;font-size:13px;font-weight:600;color:white;font-family:'Space Grotesk',sans-serif}
+.ft-text span{font-size:11px;color:rgba(255,255,255,0.6)}
+
+/* SECTIONS COMMON */
+section{padding:90px 5%}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-label{font-size:12px;font-weight:600;letter-spacing:1.5px;color:var(--blue);text-transform:uppercase;margin-bottom:14px}
+.section-title{font-size:clamp(28px,4vw,42px);font-weight:700;color:var(--navy);letter-spacing:-1px;line-height:1.2;margin-bottom:16px}
+.section-sub{font-size:16px;color:var(--text2);line-height:1.7;max-width:560px}
+
+/* STATS */
+.stats-bar{background:var(--navy);padding:50px 5%}
+.stats-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.stat-item{text-align:center;padding:20px;border-right:1px solid rgba(255,255,255,0.08)}
+.stat-item:last-child{border-right:none}
+.stat-num{font-family:'Space Grotesk',sans-serif;font-size:38px;font-weight:700;color:white;line-height:1}
+.stat-num span{color:var(--accent)}
+.stat-label{font-size:13px;color:rgba(255,255,255,0.5);margin-top:6px}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-img-wrap{position:relative}
+.about-img-box{background:var(--light);border-radius:20px;height:400px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1.5px solid var(--border)}
+.about-img-inner{display:flex;flex-direction:column;align-items:center;gap:16px}
+.about-img-inner svg{width:80px;height:80px;fill:var(--blue);opacity:0.35}
+.about-img-inner p{color:var(--text3);font-size:14px}
+.about-badge-card{position:absolute;bottom:-20px;right:-20px;background:var(--blue);color:white;border-radius:16px;padding:16px 20px;font-family:'Space Grotesk',sans-serif}
+.about-badge-card strong{display:block;font-size:22px;font-weight:700}
+.about-badge-card span{font-size:12px;opacity:0.8}
+.about-text p{font-size:16px;color:var(--text2);line-height:1.8;margin-bottom:16px}
+.about-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip{background:var(--light);border:1px solid var(--border);border-radius:30px;padding:7px 16px;font-size:13px;color:var(--blue);font-weight:500;display:flex;align-items:center;gap:6px}
+.chip-dot{width:6px;height:6px;background:var(--blue);border-radius:50%}
+
+/* SERVICES */
+.services{background:var(--light)}
+.services-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:50px;flex-wrap:wrap;gap:20px}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.service-card{background:var(--card);border:1.5px solid var(--border);border-radius:18px;padding:28px;transition:all 0.2s;cursor:default;position:relative;overflow:hidden}
+.service-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform 0.3s}
+.service-card:hover{transform:translateY(-3px);border-color:rgba(26,111,212,0.35);box-shadow:0 12px 40px rgba(26,111,212,0.10)}
+.service-card:hover::after{transform:scaleX(1)}
+.svc-icon{width:48px;height:48px;background:var(--light);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;border:1.5px solid var(--border)}
+.svc-icon svg{width:22px;height:22px;fill:var(--blue)}
+.svc-name{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600;color:var(--navy);margin-bottom:8px}
+.svc-desc{font-size:14px;color:var(--text2);line-height:1.65}
+.svc-tag{display:inline-block;margin-top:14px;font-size:11px;font-weight:600;color:var(--blue);letter-spacing:0.5px;text-transform:uppercase;background:rgba(26,111,212,0.08);padding:4px 10px;border-radius:6px}
+
+/* WHY US */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.why-features{display:flex;flex-direction:column;gap:20px}
+.why-feature{display:flex;gap:16px;align-items:flex-start;padding:22px;background:var(--card);border:1.5px solid var(--border);border-radius:16px;transition:border-color 0.2s}
+.why-feature:hover{border-color:rgba(26,111,212,0.3)}
+.wf-icon{width:44px;height:44px;background:rgba(26,111,212,0.08);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.wf-icon svg{width:20px;height:20px;fill:var(--blue)}
+.wf-text h4{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;color:var(--navy);margin-bottom:4px}
+.wf-text p{font-size:14px;color:var(--text2);line-height:1.6}
+.why-right{background:var(--navy);border-radius:24px;padding:36px;position:relative;overflow:hidden}
+.why-right::before{content:'';position:absolute;top:-60px;right:-60px;width:240px;height:240px;background:radial-gradient(circle,rgba(26,111,212,0.25),transparent 70%)}
+.why-right h3{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:white;margin-bottom:8px}
+.why-right .rating-big{font-size:56px;font-weight:700;color:var(--accent);font-family:'Space Grotesk',sans-serif;line-height:1}
+.stars-row{display:flex;gap:4px;margin:10px 0}
+.star-big{font-size:20px;color:var(--yellow)}
+.why-right .rev-count{color:rgba(255,255,255,0.5);font-size:13px;margin-bottom:24px}
+.review-card{background:rgba(255,255,255,0.07);border-radius:14px;padding:18px;margin-bottom:14px;border:1px solid rgba(255,255,255,0.08)}
+.review-author{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.rev-avatar{width:32px;height:32px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:white;font-family:'Space Grotesk',sans-serif}
+.rev-name{font-size:14px;font-weight:500;color:white}
+.rev-stars{display:flex;gap:2px;font-size:11px;color:var(--yellow)}
+.rev-text{font-size:13px;color:rgba(255,255,255,0.62);line-height:1.6}
+
+/* LOCATION */
+.location{background:var(--light)}
+.location-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+.location-info{display:flex;flex-direction:column;gap:20px}
+.info-card{display:flex;gap:14px;align-items:flex-start;background:var(--card);border-radius:14px;padding:20px;border:1.5px solid var(--border)}
+.info-icon{width:42px;height:42px;background:rgba(26,111,212,0.08);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.info-icon svg{width:18px;height:18px;fill:var(--blue)}
+.info-label{font-size:11px;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:3px}
+.info-val{font-size:15px;color:var(--navy);font-weight:500;line-height:1.5}
+.map-placeholder{background:var(--card);border:1.5px solid var(--border);border-radius:20px;height:340px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;overflow:hidden;position:relative}
+.map-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(6,1fr);opacity:0.05}
+.map-cell{border:1px solid var(--navy)}
+.map-pin-wrap{z-index:2;text-align:center}
+.map-pin{width:56px;height:56px;background:var(--blue);border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 4px 20px rgba(26,111,212,0.3)}
+.map-pin svg{width:24px;height:24px;fill:white;transform:rotate(45deg)}
+.map-addr{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;color:var(--navy);margin-bottom:6px}
+.map-city{font-size:13px;color:var(--text2)}
+.map-link{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:13px;font-weight:500;color:var(--blue);text-decoration:none;background:rgba(26,111,212,0.08);padding:8px 16px;border-radius:8px;transition:background 0.2s}
+.map-link:hover{background:rgba(26,111,212,0.15)}
+
+/* HOURS */
+.hours-table{width:100%;border-collapse:collapse}
+.hours-table tr{border-bottom:1px solid var(--border)}
+.hours-table td{padding:10px 4px;font-size:14px;color:var(--text2)}
+.hours-table td:first-child{font-weight:500;color:var(--navy)}
+.hours-table td:last-child{text-align:right;color:var(--blue);font-weight:500}
+.open-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.25);border-radius:20px;padding:4px 12px;font-size:12px;color:#22C55E;font-weight:600}
+.open-dot{width:6px;height:6px;background:#22C55E;border-radius:50%;animation:pulse 1.8s infinite}
+
+/* CTA SECTION */
+.cta-section{background:var(--navy);padding:90px 5%;text-align:center;position:relative;overflow:hidden}
+.cta-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:800px;height:400px;background:radial-gradient(ellipse,rgba(26,111,212,0.2),transparent 70%);pointer-events:none}
+.cta-inner{position:relative;z-index:2;max-width:680px;margin:0 auto}
+.cta-inner h2{font-size:clamp(28px,4vw,44px);font-weight:700;color:white;letter-spacing:-1px;margin-bottom:16px}
+.cta-inner p{font-size:17px;color:rgba(255,255,255,0.6);margin-bottom:36px;line-height:1.7}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+footer{background:#060F1E;padding:50px 5% 30px}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:50px;margin-bottom:40px}
+.footer-desc{font-size:14px;color:rgba(255,255,255,0.4);line-height:1.7;margin-top:12px;max-width:280px}
+.footer-col h5{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;color:rgba(255,255,255,0.9);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px}
+.footer-col a{display:block;font-size:14px;color:rgba(255,255,255,0.45);text-decoration:none;margin-bottom:8px;transition:color 0.2s}
+.footer-col a:hover{color:rgba(255,255,255,0.8)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.07);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.footer-copy{font-size:13px;color:rgba(255,255,255,0.3)}
+
+/* WHATSAPP FAB */
+.wa-fab{position:fixed;bottom:28px;right:28px;z-index:200;width:56px;height:56px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,0.35);cursor:pointer;text-decoration:none;transition:transform 0.2s}
+.wa-fab:hover{transform:scale(1.08)}
+.wa-fab svg{width:28px;height:28px;fill:white}
+
+.nav-toggle{display:none;background:none;border:none;cursor:pointer}
+.nav-toggle span{display:block;width:22px;height:2px;background:white;margin:4px 0;transition:all 0.2s}
+
+@media(max-width:900px){
+  .hero-inner,.about-grid,.why-grid,.location-grid{grid-template-columns:1fr}
+  .hero-visual{display:none}
+  .stats-inner{grid-template-columns:repeat(2,1fr)}
+  .stat-item:nth-child(2){border-right:none}
+  .stat-item:nth-child(3){border-top:1px solid rgba(255,255,255,0.08);border-right:1px solid rgba(255,255,255,0.08)}
+  .stat-item:last-child{border-top:1px solid rgba(255,255,255,0.08)}
+  .nav-links{display:none}
+  .nav-cta{display:none}
+  .nav-toggle{display:block}
+  .footer-top{grid-template-columns:1fr}
+  .why-right{order:-1}
+  .about-badge-card{right:0;bottom:-30px}
+}
+
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease}
+.fade-in.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg>
+    </div>
+    <span class="nav-logo-text">MAXMO<span>.</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="tel:0322223001" class="nav-cta">Call Now</a>
+    <button class="nav-toggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        <span class="hero-badge-text">Chilaw's Most Trusted Computer Store</span>
+      </div>
+      <h1>Your Trusted Tech<br>Partner in <em>Chilaw</em></h1>
+      <p class="hero-sub">From computers and repairs to IT solutions — MAXMO Computers delivers expert service and top-quality products. Rated 4.8★ by 32+ happy customers.</p>
+      <div class="hero-btns">
+        <a href="tel:0322223001" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+          Call Us Now
+        </a>
+        <a href="#services" class="btn-outline">
+          Explore Services
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+        </a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item">
+          <div class="trust-icon"><svg viewBox="0 0 24 24"><path d="M12 2L3.5 6.5v5c0 5.25 3.6 10.15 8.5 11.35C17 21.65 20.5 16.75 20.5 11.5v-5L12 2zm0 10.5h5c-.4 2.5-2.1 4.75-5 5.75V12.5h-5v-4.5l5-2.25v4.75z"/></svg></div>
+          <div class="trust-text"><strong>4.8 / 5 Stars</strong><span>32 Google reviews</span></div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg></div>
+          <div class="trust-text"><strong>Expert Team</strong><span>Certified technicians</span></div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><svg viewBox="0 0 24 24"><path d="M20 8h-2.81c-.45-.78-1.07-1.45-1.82-1.96L17 4.41 15.59 3l-2.17 2.17C13.06 5.06 12.54 5 12 5c-.54 0-1.06.06-1.56.17L8.41 3 7 4.41l1.62 1.63C7.88 6.55 7.26 7.22 6.81 8H4v2h2.09c-.05.33-.09.66-.09 1v1H4v2h2v1c0 .34.04.67.09 1H4v2h2.81c1.04 1.79 2.97 3 5.19 3s4.15-1.21 5.19-3H20v-2h-2.09c.05-.33.09-.66.09-1v-1h2v-2h-2v-1c0-.34-.04-.67-.09-1H20V8zm-6 8h-4v-2h4v2zm0-4h-4v-2h4v2z"/></svg></div>
+          <div class="trust-text"><strong>Fast Delivery</strong><span>In-store & doorstep</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="monitor-wrap">
+        <div class="floating-tag one">
+          <div class="ft-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg></div>
+          <div class="ft-text">
+            <strong>Instant Support</strong>
+            <span>Walk-in welcome</span>
+          </div>
+        </div>
+        <div class="monitor-outer">
+          <div class="monitor-screen">
+            <div class="terminal-text">
+              <div class="terminal-line"><span class="terminal-prompt">$ </span><span class="terminal-cmd">maxmo --diagnose</span></div>
+              <div class="terminal-line"><span class="terminal-out">✔ Hardware scan complete</span></div>
+              <div class="terminal-line"><span class="terminal-out">✔ Software optimized</span></div>
+              <div class="terminal-line"><span class="terminal-prompt">$ </span><span class="terminal-cmd">repair --status</span></div>
+              <div class="terminal-line"><span class="terminal-out">✔ Device ready for pickup</span></div>
+              <div class="terminal-line"><span class="terminal-prompt">$ </span><span class="terminal-cmd"><span class="terminal-cursor"></span></span></div>
+            </div>
+          </div>
+          <div class="monitor-stand"></div>
+        </div>
+        <div class="floating-tag two">
+          <div class="ft-icon"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg></div>
+          <div class="ft-text">
+            <strong>Open Daily</strong>
+            <span>Until 7:00 PM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-num">4.8<span>★</span></div>
+      <div class="stat-label">Google Rating</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">32<span>+</span></div>
+      <div class="stat-label">Happy Customers</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3<span></span></div>
+      <div class="stat-label">Service Options</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">7<span>PM</span></div>
+      <div class="stat-label">Open Till</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-img-wrap fade-in">
+        <div class="about-img-box">
+          <div class="about-img-inner">
+            <svg viewBox="0 0 24 24"><path d="M21 2H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h7l-2 3v1h8v-1l-2-3h7c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 12H3V4h18v10z"/></svg>
+            <p>MAXMO Computers — Chilaw</p>
+          </div>
+        </div>
+        <div class="about-badge-card">
+          <strong>#1</strong>
+          <span>Computer Store in Chilaw</span>
+        </div>
+      </div>
+      <div class="about-text fade-in">
+        <div class="section-label">About MAXMO</div>
+        <h2 class="section-title">Powering Chilaw's Digital Future</h2>
+        <p>MAXMO Computers has established itself as Chilaw's go-to destination for all things technology. Whether you're a student needing a reliable laptop, a professional seeking computing solutions, or a business requiring IT support — we have you covered.</p>
+        <p>Located in the heart of St. Mary's Road, Chilaw, our team of experienced technicians and tech advisors is committed to offering genuine products, honest advice, and fast, dependable service.</p>
+        <div class="about-chips">
+          <div class="chip"><div class="chip-dot"></div>In-Store Shopping</div>
+          <div class="chip"><div class="chip-dot"></div>Kerbside Pickup</div>
+          <div class="chip"><div class="chip-dot"></div>Home Delivery</div>
+          <div class="chip"><div class="chip-dot"></div>Expert Advice</div>
+          <div class="chip"><div class="chip-dot"></div>Trusted Since Day 1</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services">
+  <div class="section-inner">
+    <div class="services-header">
+      <div>
+        <div class="section-label">What We Offer</div>
+        <h2 class="section-title">Products &amp; Services</h2>
+      </div>
+      <p class="section-sub" style="margin:0">Everything you need under one roof — from computers and accessories to expert repair and IT solutions.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M21 2H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h7l-2 3v1h8v-1l-2-3h7c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 12H3V4h18v10z"/></svg></div>
+        <div class="svc-name">Computers &amp; Laptops</div>
+        <div class="svc-desc">Browse a wide selection of desktop computers, laptops, and notebooks from leading brands. Perfect for students, professionals, and home users.</div>
+        <div class="svc-tag">Sales</div>
+      </div>
+      <div class="service-card fade-in">
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg></div>
+        <div class="svc-name">Computer Repairs</div>
+        <div class="svc-desc">Fast and reliable repairs for laptops, desktops, and peripherals. Hardware replacement, software fixes, virus removal, and more handled by certified techs.</div>
+        <div class="svc-tag">Service</div>
+      </div>
+      <div class="service-card fade-in">
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg></div>
+        <div class="svc-name">IT Solutions</div>
+        <div class="svc-desc">Comprehensive IT services for small businesses and offices — network setup, software installation, system maintenance, and technical consultation.</div>
+        <div class="svc-tag">Business</div>
+      </div>
+      <div class="service-card fade-in">
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M15 9H9v6h6V9zm-2 4h-2v-2h2v2zm8-2V9h-2V7c0-1.1-.9-2-2-2h-2V3h-2v2h-2V3H9v2H7c-1.1 0-2 .9-2 2v2H3v2h2v2H3v2h2v2c0 1.1.9 2 2 2h2v2h2v-2h2v2h2v-2h2c1.1 0 2-.9 2-2v-2h2v-2h-2v-2h2zm-4 6H7V7h10v10z"/></svg></div>
+        <div class="svc-name">Computer Accessories</div>
+        <div class="svc-desc">Keyboards, mice, monitors, USB hubs, cables, cooling pads, and more. Everything you need to complete your setup — all in stock.</div>
+        <div class="svc-tag">Products</div>
+      </div>
+      <div class="service-card fade-in">
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 4c1.4 0 2.8 1.22 2.8 2.75C14.8 9.28 13.4 10.5 12 10.5S9.2 9.28 9.2 7.75C9.2 6.22 10.6 5 12 5zm0 9c-1.84 0-3.37-.97-4.19-2.4C8.4 9.87 10.17 9 12 9s3.6.87 4.19 2.6C15.37 13.03 13.84 14 12 14z"/></svg></div>
+        <div class="svc-name">Software &amp; Security</div>
+        <div class="svc-desc">Licensed software installation, antivirus setup, OS installation and upgrades, data backup and recovery solutions for individuals and businesses.</div>
+        <div class="svc-tag">Software</div>
+      </div>
+      <div class="service-card fade-in">
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M20 8H4V6h16v2zm-2-6H6v2h12V2zm4 10v8c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2v-8c0-1.1.9-2 2-2h16c1.1 0 2 .9 2 2zm-6 4l-6-3.27v6.54L16 16z"/></svg></div>
+        <div class="svc-name">Delivery &amp; Pickup</div>
+        <div class="svc-desc">Flexible service options to fit your schedule — walk into our store, opt for convenient kerbside pickup, or enjoy doorstep delivery across Chilaw.</div>
+        <div class="svc-tag">Convenience</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-inner">
+    <div class="section-label">Why Choose Us</div>
+    <h2 class="section-title" style="margin-bottom:50px">The MAXMO Difference</h2>
+    <div class="why-grid">
+      <div class="why-features">
+        <div class="why-feature fade-in">
+          <div class="wf-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg></div>
+          <div class="wf-text">
+            <h4>Trusted &amp; Reliable</h4>
+            <p>Rated 4.8 stars on Google — our customers consistently praise our honesty, quality, and expertise. We stand behind everything we sell and fix.</p>
+          </div>
+        </div>
+        <div class="why-feature fade-in">
+          <div class="wf-icon"><svg viewBox="0 0 24 24"><path d="M13 2.05V4.05c3.95.49 7 3.85 7 7.95 0 3.21-1.81 6-4.72 7.28L13 17v5h5l-1.22-1.22C19.91 19.07 22 15.76 22 12c0-5.18-3.95-9.45-9-9.95zM11 2.05C5.95 2.55 2 6.82 2 12c0 3.76 2.09 7.07 5.22 8.78L6 22h5V2.05z"/></svg></div>
+          <div class="wf-text">
+            <h4>Expert Technicians</h4>
+            <p>Our certified tech team has deep hands-on experience diagnosing and repairing all types of computers and related hardware issues.</p>
+          </div>
+        </div>
+        <div class="why-feature fade-in">
+          <div class="wf-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg></div>
+          <div class="wf-text">
+            <h4>Flexible Service Options</h4>
+            <p>In-store shopping, kerbside pickup, and delivery — we adapt to how you want to shop. Convenience is central to our service philosophy.</p>
+          </div>
+        </div>
+        <div class="why-feature fade-in">
+          <div class="wf-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+          <div class="wf-text">
+            <h4>Conveniently Located</h4>
+            <p>Right on St. Mary's Road in central Chilaw — easy to reach, easy to find. Open Monday through Saturday until 7:00 PM for your convenience.</p>
+          </div>
+        </div>
+      </div>
+      <div class="why-right fade-in">
+        <p style="font-size:13px;color:rgba(255,255,255,0.45);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">Google Rating</p>
+        <div class="rating-big">4.8</div>
+        <div class="stars-row">
+          <span class="star-big">★</span><span class="star-big">★</span><span class="star-big">★</span><span class="star-big">★</span><span class="star-big" style="opacity:0.5">★</span>
+        </div>
+        <p class="rev-count">Based on 32 verified reviews</p>
+        <div class="review-card">
+          <div class="review-author">
+            <div class="rev-avatar">SK</div>
+            <div>
+              <div class="rev-name">Suresh K.</div>
+              <div class="rev-stars">★★★★★</div>
+            </div>
+          </div>
+          <div class="rev-text">"Excellent service and great products. The team was very knowledgeable and helped me choose the right laptop. Highly recommended!"</div>
+        </div>
+        <div class="review-card">
+          <div class="review-author">
+            <div class="rev-avatar">PM</div>
+            <div>
+              <div class="rev-name">Priya M.</div>
+              <div class="rev-stars">★★★★★</div>
+            </div>
+          </div>
+          <div class="rev-text">"Quick repair, fair pricing, and honest advice. MAXMO is the only computer store I trust in Chilaw!"</div>
+        </div>
+        <div class="review-card">
+          <div class="review-author">
+            <div class="rev-avatar">RJ</div>
+            <div>
+              <div class="rev-name">Raj J.</div>
+              <div class="rev-stars">★★★★★</div>
+            </div>
+          </div>
+          <div class="rev-text">"Got my laptop repaired the same day. Really impressed by the speed and professionalism of the team."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="contact" class="location">
+  <div class="section-inner">
+    <div class="section-label">Find Us</div>
+    <h2 class="section-title" style="margin-bottom:50px">Visit MAXMO Computers</h2>
+    <div class="location-grid">
+      <div>
+        <div class="location-info">
+          <div class="info-card fade-in">
+            <div class="info-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+            <div>
+              <div class="info-label">Address</div>
+              <div class="info-val">No.11 St. Mary's Road<br>Chilaw 61000, Sri Lanka</div>
+            </div>
+          </div>
+          <div class="info-card fade-in">
+            <div class="info-icon"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg></div>
+            <div>
+              <div class="info-label">Phone</div>
+              <div class="info-val"><a href="tel:0322223001" style="color:var(--blue);text-decoration:none;font-weight:600">0322 223 001</a></div>
+            </div>
+          </div>
+          <div class="info-card fade-in">
+            <div class="info-icon"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg></div>
+            <div>
+              <div class="info-label">Working Hours</div>
+              <div>
+                <table class="hours-table" style="margin-top:8px">
+                  <tr><td>Monday – Saturday</td><td>9:00 AM – 7:00 PM</td></tr>
+                  <tr><td>Sunday</td><td style="color:var(--text3)">Closed</td></tr>
+                </table>
+                <div style="margin-top:12px"><span class="open-badge"><span class="open-dot"></span>Open Now</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="map-placeholder fade-in">
+        <div class="map-grid">
+          <div class="map-cell"></div><div class="map-cell"></div><div class="map-cell"></div><div class="map-cell"></div><div class="map-cell"></div>
+          <div class="map-cell"></div><div class="map-cell"></div><div class="map-cell"></div><div class="map-cell"></div><div class="map-cell"></div>
+          <div class="map-cell"></div><div class="map-cell"></div><div class="map-cell"></div><div class="map-cell"></div><div class="map-cell"></div>
+          <div class="map-cell"></div><div class="map-cell"></div><div class="map-cell"></div><div class="map-cell"></div><div class="map-cell"></div>
+          <div class="map-cell"></div><div class="map-cell"></div><div class="map-cell"></div><div class="map-cell"></div><div class="map-cell"></div>
+          <div class="map-cell"></div><div class="map-cell"></div><div class="map-cell"></div><div class="map-cell"></div><div class="map-cell"></div>
+        </div>
+        <div class="map-pin-wrap">
+          <div class="map-pin">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          </div>
+          <div class="map-addr">No.11 St. Mary's Road, Chilaw</div>
+          <div class="map-city">Western Province, Sri Lanka</div>
+          <a href="https://www.google.com/maps/search/MAXMO+Computers+Chilaw" class="map-link" target="_blank">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            Get Directions on Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="cta-glow"></div>
+  <div class="cta-inner">
+    <h2>Ready to Get Tech Support?</h2>
+    <p>Whether you need a new computer, a quick repair, or expert IT advice — the MAXMO team is here to help. Visit us today or give us a call.</p>
+    <div class="cta-btns">
+      <a href="tel:0322223001" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+        Call 0322 223 001
+      </a>
+      <a href="https://wa.me/94322223001" class="btn-outline" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp Us
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="nav-logo-icon"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:white"><path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg></div>
+          <span class="nav-logo-text" style="font-size:20px">MAXMO<span style="color:var(--accent)">.</span></span>
+        </div>
+        <p class="footer-desc">Chilaw's trusted destination for computers, accessories, repairs, and IT solutions. Rated 4.8★ by our community.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <a href="#services">Computers &amp; Laptops</a>
+        <a href="#services">Computer Repairs</a>
+        <a href="#services">IT Solutions</a>
+        <a href="#services">Accessories</a>
+        <a href="#services">Software &amp; Security</a>
+      </div>
+      <div class="footer-col">
+        <h5>Visit Us</h5>
+        <a href="tel:0322223001">0322 223 001</a>
+        <a href="#">No.11 St. Mary's Road, Chilaw</a>
+        <a href="#">Mon–Sat: 9 AM – 7 PM</a>
+        <a href="https://wa.me/94322223001" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 MAXMO Computers. All rights reserved. Chilaw, Sri Lanka.</p>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="color:#FFB800">★★★★★</span>
+        <span style="font-size:13px;color:rgba(255,255,255,0.35)">4.8 / 5 on Google</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp FAB -->
+<a href="https://wa.me/94322223001" class="wa-fab" target="_blank" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}
+  })
+},{threshold:0.12});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
